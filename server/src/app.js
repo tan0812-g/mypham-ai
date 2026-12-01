@@ -14,7 +14,7 @@ import paymentRoutes from "./routes/paymentRoutes.js";
 
 const app = express();
 
-app.use(cors({ origin: "http://localhost:5173" }));
+app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));
 app.use(express.json({ limit: "8mb", verify: (req, res, buffer) => { if (req.originalUrl === "/api/payments/webhook") req.rawBody = Buffer.from(buffer); } }));
 app.use("/uploads", express.static(path.resolve("uploads")));
 app.get("/", (req, res) => res.send("Backend website mỹ phẩm AI đang hoạt động!"));

@@ -2,6 +2,8 @@
 
 Website bán mỹ phẩm gồm giao diện khách hàng và trang quản trị, sử dụng React/Vite, Express và MySQL.
 
+Hướng dẫn đưa web lên mạng: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
 ## Yêu cầu cần cài đặt
 
 Trước khi chạy project, cần cài:
@@ -117,8 +119,10 @@ cd server
 npm run test:report
 ```
 
-Lệnh trên chạy kiểm thử backend, ESLint và build frontend. Kết quả hiển thị trong Terminal và được lưu vào `reports/test-report.md` (báo cáo dễ đọc) cùng `reports/test-results.json` (dữ liệu chi tiết). Chạy lại cùng lệnh để cập nhật báo cáo theo lần kiểm thử mới nhất. Cần chạy `npm install` trong cả `server` và `client` trước lần đầu kiểm thử. Bài kiểm thử giữ/trả kho dùng MySQL trong một transaction rồi rollback; nếu MySQL chưa bật, bài này được ghi là bỏ qua.
+Lệnh trên chạy kiểm thử backend, luồng đặt/hủy đơn và upload ảnh trên database tạm, trình duyệt Chromium, ESLint và build frontend. Kết quả hiển thị trong Terminal và được lưu vào `reports/test-report.md` (báo cáo dễ đọc) cùng `reports/test-results.json` (dữ liệu chi tiết). Chạy lại cùng lệnh để cập nhật báo cáo theo lần kiểm thử mới nhất. Cần chạy `npm install` trong cả `server` và `client` trước lần đầu kiểm thử. Cài Chromium cho Playwright bằng `cd client && npx playwright install chromium`. Bài kiểm thử database tạm cần MySQL đang chạy và chương trình `mysql` CLI của XAMPP; database tạm tự xóa sau khi chạy.
 
-Các luồng cần kiểm tra thủ công từ đầu đến cuối như đặt/hủy đơn và xác nhận tiền ngân hàng được ghi rõ là **chưa kiểm thử tự động** trong báo cáo; không nên xem kết quả build là bằng chứng toàn bộ web đã hoạt động.
+Các luồng giao diện chính đã được kiểm thử tự động trên Chromium. Chưa kiểm thử nhận tiền ngân hàng thực tế; kiểm thử trên máy thật và trình duyệt khác có thể làm thêm khi nghiệm thu.
+
+Bảng kiểm thao tác trên trình duyệt nằm ở `reports/manual-test-checklist.md`. Bài kiểm thử API đăng nhập và phân quyền dùng các tài khoản mẫu ở mục 4; nếu đã đổi mật khẩu, đặt các biến `TEST_CUSTOMER_EMAIL`, `TEST_CUSTOMER_PASSWORD`, `TEST_ADMIN_EMAIL`, `TEST_ADMIN_PASSWORD`, `TEST_STAFF_EMAIL`, `TEST_STAFF_PASSWORD` trước khi chạy. Bài kiểm thử tạo phiên đăng nhập thử rồi đăng xuất để thu hồi phiên.
 
 Ảnh upload được lưu trong `server/uploads/products`. Không xóa thư mục này nếu muốn giữ ảnh sản phẩm.

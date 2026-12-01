@@ -10,7 +10,7 @@ function CategoryLinks({ title, type, categories }) {
   </div>;
 }
 
-function ShopNav({ mobileNav = false }) {
+function ShopNav({ mobileNav = false, onInfoNavigate }) {
   const [categories, setCategories] = useState(fallbackCategories);
 
   useEffect(() => {
@@ -32,9 +32,9 @@ function ShopNav({ mobileNav = false }) {
     <div className="nav-item-with-menu"><a href="/#san-pham">Sản phẩm <ChevronDown size={13} /></a><CategoryLinks title="Sản phẩm" type="product" categories={categories} /></div>
     <div className="nav-item-with-menu"><a href="/#danh-muc">Danh mục <ChevronDown size={13} /></a><CategoryLinks title="Danh mục" type="category" categories={categories} /></div>
     <Link to="/ai-tu-van"><Sparkles size={13} /> AI tư vấn</Link>
-    <a href="/#khuyen-mai">Khuyến mãi <span className="nav-new">Hot</span></a>
-    <a href="/#tin-tuc">Tin tức</a>
-    <a href="/#lien-he">Liên hệ</a>
+    <Link to="/khuyen-mai" onClick={onInfoNavigate}>Khuyến mãi <span className="nav-new">Hot</span></Link>
+    <Link to="/tin-tuc" onClick={onInfoNavigate}>Tin tức</Link>
+    <Link to="/lien-he" onClick={onInfoNavigate}>Liên hệ</Link>
   </div></nav>;
 }
 
